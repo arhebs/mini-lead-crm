@@ -1,7 +1,7 @@
 """Stats router providing aggregated interaction counts."""
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import func
+from sqlalchemy import func, case
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
@@ -14,13 +14,12 @@ router = APIRouter(prefix="/stats", tags=["stats"])
 def get_stats(db: Session = Depends(get_db)):
     """Return open and total counts grouped by operator and source."""
 
+    open_case = case((models.Interaction.status == "open", 1), else_=0)
     query = (
         db.query(
             models.Interaction.operator_id,
             models.Interaction.source_id,
-            func.sum(func.case([(models.Interaction.status == "open", 1)], else_=0)).label(
-                "open_count"
-            ),
+            func.sum(open_case).label("open_count"),
             func.count().label("total_count"),
         )
         .group_by(models.Interaction.operator_id, models.Interaction.source_id)
