@@ -16,7 +16,7 @@ class OperatorBase(BaseModel):
 
     name: str
     active: bool = True
-    load_limit: int = 10
+    load_limit: int = Field(default=10, ge=0)
 
 
 class OperatorCreate(OperatorBase):
@@ -27,7 +27,7 @@ class OperatorUpdate(BaseModel):
     """Partial update payload for an operator."""
 
     active: Optional[bool] = None
-    load_limit: Optional[int] = None
+    load_limit: Optional[int] = Field(default=None, ge=0)
 
 
 class Operator(OperatorBase):
@@ -39,7 +39,7 @@ class Operator(OperatorBase):
 class SourceBase(BaseModel):
     """Shared fields for source DTOs."""
 
-    name: str
+    name: str = Field(..., min_length=1, max_length=255)
 
 
 class SourceCreate(SourceBase):
@@ -49,7 +49,7 @@ class SourceCreate(SourceBase):
 class SourceUpdate(BaseModel):
     """Partial update payload for a source."""
 
-    name: Optional[str] = None
+    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
 
 
 class Source(SourceBase):
@@ -123,7 +123,7 @@ class Interaction(BaseModel):
 class LeadBase(BaseModel):
     """Shared fields for lead DTOs."""
 
-    external_id: str
+    external_id: str = Field(..., min_length=1, max_length=255)
     extra_data: Optional[Any] = None
 
 

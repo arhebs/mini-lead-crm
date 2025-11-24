@@ -14,9 +14,19 @@ app = FastAPI(title="MiniCRM")
 
 @app.exception_handler(IntegrityError)
 async def integrity_error_handler(_, exc: IntegrityError):
-    """Handle database constraint violations with a 400 response."""
+    """Handle database constraint violations with user-friendly messages."""
 
-    return JSONResponse(status_code=400, content={"detail": str(exc.orig)})
+    msg = str(exc.orig)
+    detail = msg
+    upper = msg.upper()
+    if "FOREIGN KEY" in upper:
+        detail = "Referenced resource does not exist (foreign key failed)."
+    elif "UNIQUE" in upper:
+        detail = "Duplicate entry violates a uniqueness constraint."
+    elif "CHECK" in upper:
+        detail = "Value violates a check constraint."
+
+    return JSONResponse(status_code=400, content={"detail": detail})
 
 
 @app.exception_handler(ValueError)

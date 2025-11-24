@@ -38,6 +38,11 @@ uvicorn app.main:app --reload
 
 SQLite DB file: `minicrm.db` in project root (created automatically).
 
+## Кратко (RU)
+- Запуск: `uvicorn app.main:app --host 0.0.0.0 --port 8000` (или `docker run -p 8000:8000 minicrm`).
+- Модель данных: Operator (active, load_limit) ←> Source через SourceOperatorConfig (weight>0, уникальная пара, CASCADE), Lead (unique external_id, extra_data JSON), Interaction (lead + source + optional operator, status open/closed).
+- Алгоритм распределения: ищем/создаём Lead по `external_id`; считаем текущую нагрузку как число открытых Interaction на оператора; фильтруем неактивных и перегруженных; выбираем `random.choices` по весам из конфигов для данного source; если кандидатов нет — создаём Interaction с `operator_id=null` и всё равно возвращаем 201.
+
 ## Data Model (high level)
 
 - Operator: active flag, load_limit.
@@ -148,3 +153,9 @@ docker run -p 8000:8000 minicrm
 ```
 
 Docker image build was verified locally on 2025-11-25; run with the command above to expose port 8000.
+
+docker-compose (with persistent sqlite file) — requires Docker Compose v2; if v1 errors, use `docker run` above:
+
+```bash
+docker-compose up --build
+```
