@@ -1,0 +1,23 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE / editor
+.idea/
+.vscode/
+
+# SQLite database & migrations
+*.db
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage*
+
+# OS
+.DS_Store
