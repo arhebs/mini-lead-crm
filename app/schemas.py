@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, List, Optional, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 
 # -----------------
@@ -33,9 +33,7 @@ class OperatorUpdate(BaseModel):
 class Operator(OperatorBase):
     id: int
 
-    class Config:
-        """Enable ORM mode for SQLAlchemy model compatibility."""
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class SourceBase(BaseModel):
@@ -57,9 +55,7 @@ class SourceUpdate(BaseModel):
 class Source(SourceBase):
     id: int
 
-    class Config:
-        """Enable ORM mode for SQLAlchemy model compatibility."""
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class SourceOperatorConfigBase(BaseModel):
@@ -99,9 +95,7 @@ class SourceOperatorConfigUpdate(BaseModel):
 class SourceOperatorConfig(SourceOperatorConfigBase):
     id: int
 
-    class Config:
-        """Enable ORM mode for SQLAlchemy model compatibility."""
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class InteractionCreate(BaseModel):
@@ -123,9 +117,7 @@ class Interaction(BaseModel):
     status: Literal["open", "closed"]
     created_at: datetime
 
-    class Config:
-        """Enable ORM mode for SQLAlchemy model compatibility."""
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadBase(BaseModel):
@@ -147,9 +139,7 @@ class Lead(LeadBase):
     id: int
     interactions: List[Interaction] = Field(default_factory=list)
 
-    class Config:
-        """Enable ORM mode for SQLAlchemy model compatibility."""
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadRegistrationRequest(BaseModel):

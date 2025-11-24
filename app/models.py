@@ -12,8 +12,8 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
-    Text,
     UniqueConstraint,
+    JSON,
 )
 from sqlalchemy.orm import relationship
 
@@ -71,7 +71,7 @@ class Lead(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     external_id = Column(String, unique=True, nullable=False, index=True)
-    extra_data = Column(Text, nullable=True)
+    extra_data = Column(JSON, nullable=True)
 
     interactions = relationship(
         "Interaction", back_populates="lead", cascade="all, delete-orphan"
